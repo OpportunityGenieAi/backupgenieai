@@ -118,6 +118,10 @@ export default function ProfileScreen() {
               <Text style={styles.heroBtnText}>Admin console</Text>
             </Pressable>
           )}
+          <Pressable style={styles.heroBtn} onPress={() => navigation.navigate('Heroes')}>
+            <Ionicons name="trophy-outline" size={15} color="#fff" />
+            <Text style={styles.heroBtnText}>Our Heroes</Text>
+          </Pressable>
           <Pressable style={styles.heroBtn} onPress={doLogout}>
             <Ionicons name="log-out-outline" size={15} color="#fff" />
             <Text style={styles.heroBtnText}>Log out</Text>
