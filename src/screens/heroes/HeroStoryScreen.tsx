@@ -1,5 +1,5 @@
 import React from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { colors, fonts, radius, shadow } from '../../theme/colors';
@@ -8,6 +8,7 @@ import { HEROES } from '../../data/heroes';
 export default function HeroStoryScreen() {
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
+  const win = useWindowDimensions();
   const hero = HEROES.find((h) => h.id === route.params?.id);
 
   if (!hero) {
@@ -18,14 +19,19 @@ export default function HeroStoryScreen() {
 
   return (
     <ScrollView style={{ backgroundColor: colors.bg }} contentContainerStyle={{ paddingBottom: 70 }}>
-      <Image source={hero.photo} style={s.photo} resizeMode="cover" />
+      <View style={[s.photoBox, { width: win.width, height: Math.min(win.width * 1.25, win.height * 0.65) }]}>
+        <Image source={hero.photo} style={{ width: '100%', height: '100%' }} resizeMode="contain" />
+      </View>
       <View style={s.body}>
         <View style={s.tag}><Text style={s.tagText}>{hero.award.toUpperCase()}</Text></View>
         <Text style={s.name}>{hero.name}</Text>
         <Text style={s.sub}>{hero.flag}  {hero.country}</Text>
         <Text style={s.headline}>{hero.headline}</Text>
 
-        <View style={s.card}>
+        <Text style={s.storyTitle}>Their story</Text>
+        <Text style={s.story}>{hero.story}</Text>
+
+        <View style={[s.card, { marginTop: 18 }]}>
           {hero.facts.map((f, i) => (
             <View key={f.label} style={[s.factRow, i > 0 && s.factBorder]}>
               <Text style={s.factLabel}>{f.label}</Text>
@@ -50,7 +56,9 @@ export default function HeroStoryScreen() {
 }
 
 const s = StyleSheet.create({
-  photo: { width: '100%', aspectRatio: 1, backgroundColor: colors.blueTint },
+  photoBox: { backgroundColor: colors.blueTint, alignItems: 'center', justifyContent: 'center' },
+  storyTitle: { fontFamily: fonts.extraBold, fontSize: 17, color: colors.ink, marginTop: 20, marginBottom: 8 },
+  story: { fontFamily: fonts.regular, fontSize: 14.5, lineHeight: 23, color: colors.ink },
   body: { padding: 22 },
   tag: { alignSelf: 'flex-start', backgroundColor: colors.blueTint, borderRadius: radius.pill, paddingVertical: 4, paddingHorizontal: 10, marginBottom: 10 },
   tagText: { fontFamily: fonts.extraBold, fontSize: 10.5, letterSpacing: 0.6, color: colors.blue },

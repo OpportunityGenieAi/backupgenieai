@@ -9,6 +9,7 @@ export interface Hero {
   institution: string;
   destination: string;
   award: string;         // the scholarship / funding
+  story: string;         // about 70 words, based only on facts the student has confirmed
   facts: { label: string; value: string }[];
   photo: any;
 }
@@ -16,6 +17,7 @@ export interface Hero {
 export const HEROES: Hero[] = [
   {
     id: 'patience-agbo',
+    story: "Patience Agbo is from Nigeria and is now continuing her studies at the University of Manitoba in Canada, supported by a fully funded scholarship. Her journey shows what becomes possible when a student looks beyond home for opportunities and applies with determination. A fully funded award removes the cost barrier to studying abroad and opens the door to a world-class education. Her story is proof that scholarships are within reach for African students.",
     name: 'Patience Agbo',
     country: 'Nigeria',
     flag: '🇳🇬',
@@ -32,6 +34,7 @@ export const HEROES: Hero[] = [
   },
   {
     id: 'joyce-chembo',
+    story: "Joyce M. Chembo is a 23-year-old Kenyan and a beneficiary of the 2025/2026 Chevening Scholarship, the UK government's global scholarship programme. Chevening selects awardees from countries around the world, so her success shows that young Kenyans can compete for leading international opportunities. Joyce's story proves that age is no barrier. With clear goals, careful preparation and persistence, a talented student can earn a place to study in the United Kingdom.",
     name: 'Joyce M. Chembo',
     country: 'Kenya',
     flag: '🇰🇪',
@@ -49,6 +52,7 @@ export const HEROES: Hero[] = [
   },
   {
     id: 'narendra-khan',
+    story: "Narendra Khan comes from Pakistan and has taken his place at the University of Dundee in Scotland, pursuing an international education far from home. His story shows that students from South Asia can find their way to respected universities abroad. Every journey begins with exploring opportunities, understanding the requirements and taking the first step. Narendra's path encourages students everywhere to research widely, prepare well and aim for their own place at a global university.",
     name: 'Narendra Khan',
     country: 'Pakistan',
     flag: '🇵🇰',
@@ -84,3 +88,10 @@ export const SHARE_STORY_BODY = [
   '',
   '(Please attach a photo of yourself and, if you can, proof of your award.)',
 ].join('\n');
+
+// Success statistic. It stays HIDDEN while this is null.
+// Only fill it in when you have real survey data, and describe it honestly, for example:
+//   { value: '91%', label: 'of surveyed users reported securing a scholarship, admission or interview',
+//     basis: 'Survey of 120 users, January to November 2026' }
+export interface SuccessStat { value: string; label: string; basis: string }
+export const SUCCESS_STAT: SuccessStat | null = null;

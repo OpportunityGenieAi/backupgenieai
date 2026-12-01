@@ -1,12 +1,14 @@
 import React from 'react';
-import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { colors, fonts, radius, shadow } from '../../theme/colors';
-import { HEROES, SHARE_STORY_BODY, SHARE_STORY_EMAIL, SHARE_STORY_SUBJECT } from '../../data/heroes';
+import { HEROES, SUCCESS_STAT, SHARE_STORY_BODY, SHARE_STORY_EMAIL, SHARE_STORY_SUBJECT } from '../../data/heroes';
 
 export default function HeroesScreen() {
   const navigation = useNavigation<any>();
+  const win = useWindowDimensions();
+  const cardW = win.width - 40 - 2; // screen padding + card border
 
   const shareStory = () =>
     Linking.openURL(
@@ -25,10 +27,20 @@ export default function HeroesScreen() {
         </Text>
       </View>
 
+      {SUCCESS_STAT && (
+        <View style={s.stat}>
+          <Text style={s.statValue}>{SUCCESS_STAT.value}</Text>
+          <Text style={s.statLabel}>{SUCCESS_STAT.label}</Text>
+          <Text style={s.statBasis}>{SUCCESS_STAT.basis}</Text>
+        </View>
+      )}
+
       <Text style={s.section}>Featured students</Text>
       {HEROES.map((h) => (
         <Pressable key={h.id} style={({ pressed }) => [s.card, pressed && { opacity: 0.92 }]} onPress={() => navigation.navigate('HeroStory', { id: h.id })}>
-          <Image source={h.photo} style={s.photo} resizeMode="cover" />
+          <View style={[s.photoBox, { width: cardW, height: Math.min(cardW * 1.25, win.height * 0.62) }]}>
+            <Image source={h.photo} style={{ width: '100%', height: '100%' }} resizeMode="contain" />
+          </View>
           <View style={s.cardBody}>
             <View style={s.tag}><Text style={s.tagText}>{h.award.toUpperCase()}</Text></View>
             <Text style={s.name}>{h.flag}  {h.name}</Text>
@@ -65,9 +77,13 @@ const s = StyleSheet.create({
   heroTitle: { fontFamily: fonts.extraBold, fontSize: 30, color: '#fff', marginTop: 4 },
   heroSub: { fontFamily: fonts.bold, fontSize: 15, color: '#fff', marginTop: 2 },
   heroBody: { fontFamily: fonts.regular, fontSize: 13.5, lineHeight: 20, color: 'rgba(255,255,255,0.88)', textAlign: 'center', marginTop: 12 },
+  stat: { backgroundColor: colors.card, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.line, padding: 20, alignItems: 'center', marginBottom: 22, ...shadow.card },
+  statValue: { fontFamily: fonts.extraBold, fontSize: 44, color: colors.blue },
+  statLabel: { fontFamily: fonts.bold, fontSize: 14, lineHeight: 20, color: colors.ink, textAlign: 'center', marginTop: 2 },
+  statBasis: { fontFamily: fonts.regular, fontSize: 11.5, lineHeight: 16, color: colors.inkFaint, textAlign: 'center', marginTop: 8 },
   section: { fontFamily: fonts.extraBold, fontSize: 17, color: colors.ink, marginBottom: 12 },
   card: { backgroundColor: colors.card, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.line, overflow: 'hidden', marginBottom: 16, ...shadow.card },
-  photo: { width: '100%', aspectRatio: 1.15, backgroundColor: colors.blueTint },
+  photoBox: { backgroundColor: colors.blueTint, alignItems: 'center', justifyContent: 'center' },
   cardBody: { padding: 16 },
   tag: { alignSelf: 'flex-start', backgroundColor: colors.blueTint, borderRadius: radius.pill, paddingVertical: 4, paddingHorizontal: 10, marginBottom: 8 },
   tagText: { fontFamily: fonts.extraBold, fontSize: 10.5, letterSpacing: 0.6, color: colors.blue },
