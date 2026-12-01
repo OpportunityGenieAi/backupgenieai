@@ -39,8 +39,8 @@ export default function ConsultationCard() {
       </Text>
 
       <View style={s.chips}>
-        <View style={s.chip}><Text style={s.chipText}>30 min · $8</Text></View>
-        <View style={s.chip}><Text style={s.chipText}>1 hour · $15</Text></View>
+        <View style={s.chip}><Text style={s.chipText}>30 min · $4.99</Text></View>
+        <View style={s.chip}><Text style={s.chipText}>1 hour · $9.99</Text></View>
       </View>
 
       {waiting && (
