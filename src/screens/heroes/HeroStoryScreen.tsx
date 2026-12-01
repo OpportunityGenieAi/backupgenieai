@@ -28,7 +28,7 @@ export default function HeroStoryScreen() {
         <Text style={s.sub}>{hero.flag}  {hero.country}</Text>
         <Text style={s.headline}>{hero.headline}</Text>
 
-        <Text style={s.storyTitle}>Their story</Text>
+        <Text style={s.storyTitle}>{hero.storyTitle}</Text>
         <Text style={s.story}>{hero.story}</Text>
 
         <View style={[s.card, { marginTop: 18 }]}>
