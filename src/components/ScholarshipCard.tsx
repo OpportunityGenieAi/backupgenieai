@@ -5,6 +5,7 @@ import { colors, fonts, radius, shadow } from '../theme/colors';
 import { Scholarship } from '../api/scholarships';
 import { useInterstitialAd } from '../hooks/useInterstitialAd';
 import ShareButton from './ShareButton';
+import ScholarshipActions from './ScholarshipActions';
 import ScholarshipFacts from './ScholarshipFacts';
 
 function matchColor(tier?: string | null): string {
@@ -79,10 +80,7 @@ export function ScholarshipCard({
       )}
 
       <View style={styles.actionRow}>
-        <Pressable style={({ pressed }) => [styles.applyBtn, pressed && { opacity: 0.88 }]} onPress={handleApply}>
-          <Text style={styles.applyBtnText}>Apply on official site</Text>
-          <Ionicons name="arrow-forward" size={16} color="#fff" />
-        </Pressable>
+        <ScholarshipActions scholarship={scholarship} isBookmarked={isBookmarked} onToggleBookmark={onToggleBookmark} />
         <ShareButton scholarship={scholarship} />
       </View>
     </View>

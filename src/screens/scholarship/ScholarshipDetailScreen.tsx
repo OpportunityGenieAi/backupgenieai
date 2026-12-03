@@ -6,6 +6,7 @@ import { colors, fonts, radius, shadow } from '../../theme/colors';
 import { Scholarship, ScholarshipsApi } from '../../api/scholarships';
 import { useInterstitialAd } from '../../hooks/useInterstitialAd';
 import ShareButton from '../../components/ShareButton';
+import ScholarshipActions from '../../components/ScholarshipActions';
 import ScholarshipFacts from '../../components/ScholarshipFacts';
 
 /**
@@ -95,10 +96,7 @@ export default function ScholarshipDetailScreen() {
         )}
 
         <View style={styles.actionRow}>
-          <Pressable style={({ pressed }) => [styles.applyBtn, pressed && { opacity: 0.88 }]} onPress={handleApply}>
-            <Text style={styles.applyBtnText}>Apply on official site</Text>
-            <Ionicons name="arrow-forward" size={16} color="#fff" />
-          </Pressable>
+          <ScholarshipActions scholarship={scholarship} />
           <ShareButton scholarship={scholarship} />
         </View>
       </View>
