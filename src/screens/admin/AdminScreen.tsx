@@ -5,6 +5,7 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, fonts } from '../../theme/colors';
 import { Scholarship, ScholarshipsApi } from '../../api/scholarships';
+import { useDetailsForm } from './useDetailsForm';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export function AdminScreen() {
@@ -101,6 +102,7 @@ export function ScholarshipFormScreen() {
   const [tags, setTags] = useState((existing?.tags || []).join(', '));
   const [blurb, setBlurb] = useState(existing?.blurb || '');
   const [saving, setSaving] = useState(false);
+  const det = useDetailsForm(existing?.id);
 
   const save = async () => {
     if (!name.trim() || !provider.trim() || !country.trim() || !level.trim() || !deadline.trim() || !link.trim() || !blurb.trim()) {
@@ -114,8 +116,16 @@ export function ScholarshipFormScreen() {
       tags: tags.split(',').map((t) => t.trim()).filter(Boolean), blurb: blurb.trim(),
     };
     try {
+      let sid = existing?.id;
       if (existing) await ScholarshipsApi.update(existing.id, payload);
-      else await ScholarshipsApi.create(payload);
+      else sid = (await ScholarshipsApi.create(payload)).id;
+      try {
+        if (sid) await det.save(sid);
+      } catch {
+        Alert.alert('Scholarship saved', 'The details section could not be saved. Open this scholarship again and retry.');
+        setSaving(false);
+        return;
+      }
       navigation.goBack();
     } catch {
       Alert.alert('Could not save', 'Check the fields and try again.');
@@ -169,6 +179,8 @@ export function ScholarshipFormScreen() {
       <TextInput style={styles.input} value={tags} onChangeText={setTags} />
       <Text style={styles.label}>Short description</Text>
       <TextInput style={[styles.input, { height: 80 }]} value={blurb} onChangeText={setBlurb} multiline />
+
+      {det.fields}
 
       <Pressable style={[styles.primaryBtn, { marginTop: 20 }]} onPress={save} disabled={saving}>
         <Text style={styles.primaryBtnText}>{saving ? 'Saving…' : (existing ? 'Save changes' : 'Add scholarship')}</Text>

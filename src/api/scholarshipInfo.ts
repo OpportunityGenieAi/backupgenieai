@@ -44,6 +44,7 @@ export interface Eligibility {
 }
 
 export const ScholarshipInfoApi = {
+  saveDetails: (id: string, d: ScholarshipDetails): Promise<{ ok: boolean }> => api.put(`/scholarship-info/${id}/details`, d, { auth: true }),
   get: (id: string): Promise<ScholarshipInfo> => api.get(`/scholarship-info/${id}`),
   eligibility: (id: string): Promise<Eligibility> => api.post(`/scholarship-info/${id}/eligibility`, undefined, { auth: true }),
 };
