@@ -23,3 +23,8 @@ config-output.txt
 *.aab
 bundletool.jar
 *_context.txt
+*.bak
+*.bak_*
+*_ctx.txt
+ads3.txt
+config-output.txt
