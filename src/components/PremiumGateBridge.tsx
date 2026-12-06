@@ -6,7 +6,7 @@ import { TrialDetails, trialDetails } from '../api/trialInfo';
 import { fonts } from '../theme/colors';
 
 // Only these areas of the app should ever ask the user to pay.
-const GATED = /match|tracker|advisor/i;
+const GATED = /match|advisor/i;
 
 /** Names of every screen currently open, from the outer navigator down to the focused tab, e.g. "Main/Tabs/Match". */
 function openScreens(state: any): string {
@@ -43,7 +43,7 @@ export default function PremiumGateBridge() {
       }
       Alert.alert(
         'Premium feature',
-        'Match, Tracker and the AI Advisor are part of OpportunityGenie Premium. Upgrade to unlock personalized AI guidance and tools.',
+        'Match and the AI Advisor are part of OpportunityGenie Premium. Upgrade to unlock personalized AI guidance and tools.',
         [
           { text: 'Not now', style: 'cancel', onPress: () => { open.current = false; } },
           { text: 'Upgrade', onPress: () => { open.current = false; navigation.navigate('Upgrade'); } },
@@ -52,7 +52,7 @@ export default function PremiumGateBridge() {
       );
     };
 
-    // A Premium-only request failed: ask now only if the user is on Match, Tracker or Advisor.
+    // A Premium-only request failed: ask now only if the user is on Match or Advisor.
     const unsubGate = PremiumGate.subscribe(() => {
       if (onGatedScreen()) show();
       else pending.current = true; // remember it, and ask later if they open one of those tabs
@@ -84,9 +84,6 @@ export default function PremiumGateBridge() {
             </Text>
             <Text style={s.bullet}>
               <Text style={s.bold}>AI Advisor: </Text>Get personalized guidance to help you understand eligibility and strengthen your applications.
-            </Text>
-            <Text style={s.bullet}>
-              <Text style={s.bold}>Application Tracker: </Text>Organize your scholarship applications and keep track of deadlines.
             </Text>
 
             <View style={s.offer}>
