@@ -5,6 +5,7 @@ import { colors, fonts, radius, shadow } from '../theme/colors';
 import { Scholarship } from '../api/scholarships';
 import { useInterstitialAd } from '../hooks/useInterstitialAd';
 import ShareButton from './ShareButton';
+import ScholarshipBadges from './ScholarshipBadges';
 import ScholarshipActions from './ScholarshipActions';
 import ScholarshipFacts from './ScholarshipFacts';
 
@@ -64,6 +65,8 @@ export function ScholarshipCard({
           </Pressable>
         </View>
       </View>
+
+      <ScholarshipBadges scholarship={scholarship} />
 
       <Text style={styles.blurb}>{scholarship.blurb}</Text>
 

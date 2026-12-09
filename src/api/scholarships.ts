@@ -18,6 +18,7 @@ export interface Scholarship {
   deadline_date?: string | null;   // exact closing date (YYYY-MM-DD) when known
   source_url?: string | null;
   last_verified?: string | null;
+  created_at?: string | null;   // when the scholarship went live in the app
   is_active?: boolean;
   match_score?: number | null;
   match_tier?: 'green' | 'yellow' | 'red' | null;

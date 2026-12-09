@@ -5,6 +5,7 @@ import { useRoute } from '@react-navigation/native';
 import { colors, fonts, radius, shadow } from '../../theme/colors';
 import { Scholarship, ScholarshipsApi } from '../../api/scholarships';
 import { useInterstitialAd } from '../../hooks/useInterstitialAd';
+import ScholarshipBadges from '../../components/ScholarshipBadges';
 import ShareButton from '../../components/ShareButton';
 import ScholarshipActions from '../../components/ScholarshipActions';
 import ScholarshipFacts from '../../components/ScholarshipFacts';
@@ -80,6 +81,7 @@ export default function ScholarshipDetailScreen() {
       </View>
 
       <View style={styles.card}>
+        <ScholarshipBadges scholarship={scholarship} />
         <Text style={styles.sectionLabel}>About this scholarship</Text>
         <Text style={styles.blurb}>{scholarship.blurb}</Text>
 
