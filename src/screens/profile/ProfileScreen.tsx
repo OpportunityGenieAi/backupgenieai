@@ -9,6 +9,7 @@ import { useProfile } from '../../context/ProfileContext';
 import { useTracker } from '../../context/TrackerContext';
 import { FeatureGate } from '../../components/FeatureGate';
 import ConsultationCard from '../../components/ConsultationCard';
+import ApplicationServiceCard from '../../components/ApplicationServiceCard';
 
 const LEVELS = ['Undergraduate', "Master's", 'PhD', 'Postdoc'];
 const LEADERSHIP = ['None', 'Some', 'Extensive'];
@@ -128,6 +129,9 @@ export default function ProfileScreen() {
           </Pressable>
         </View>
       </View>
+
+      {/* One-week application service */}
+      <ApplicationServiceCard />
 
       {/* Book a consultation */}
       <ConsultationCard />
