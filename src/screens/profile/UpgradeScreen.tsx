@@ -80,7 +80,7 @@ export default function UpgradeScreen() {
               await finishTransaction({ purchase, isConsumable: false });
               Alert.alert('Subscribed', 'Premium is now active.');
             } else {
-              Alert.alert('Not active yet', 'Google has not confirmed this payment yet. Try Restore purchase in a minute.');
+              Alert.alert('Payment pending', 'Google is still confirming your payment. Premium unlocks automatically as soon as it is confirmed. You can close this screen.');
             }
           } catch (e: any) {
             Alert.alert('Verification failed', String(e?.message ?? e));

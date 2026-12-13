@@ -17,6 +17,7 @@ import ConsultationScreen from '../screens/consult/ConsultationScreen';
 import ConsultationFormScreen from '../screens/consult/ConsultationFormScreen';
 import PremiumGateBridge from '../components/PremiumGateBridge';
 import UpdatePrompt from '../components/UpdatePrompt';
+import PurchaseSync from '../components/PurchaseSync';
 import AnimatedSplash from '../components/AnimatedSplash';
 import AnalyticsBridge from '../analytics/AnalyticsBridge';
 import ScholarshipDetailScreen from '../screens/scholarship/ScholarshipDetailScreen';
@@ -34,6 +35,7 @@ export function RootNavigator() {
     <NotificationBridge />
     <PremiumGateBridge />
     <AnimatedSplash />
+    <PurchaseSync />
     <UpdatePrompt />
     <AnalyticsBridge />
     <Stack.Navigator id={undefined} screenOptions={{ headerShown: false }}>
