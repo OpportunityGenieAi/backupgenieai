@@ -166,7 +166,7 @@ const styles = StyleSheet.create({
     color: colors.ink,
   },
   tagline: {
-    marginTop: 14,
+    marginTop: 22,
     alignItems: 'center',
   },
   taglineRow: {
@@ -174,10 +174,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   taglineWord: {
-    fontFamily: fonts.bold,
-    fontSize: 17,
-    lineHeight: 25,
-    color: colors.inkSoft,
+    fontFamily: fonts.extraBold,
+    fontSize: 24,
+    lineHeight: 32,
+    color: colors.ink,
     marginHorizontal: 4,
   },
 });

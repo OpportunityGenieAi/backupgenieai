@@ -7,6 +7,7 @@ import ForgotPasswordScreen from '../screens/auth/ForgotPasswordScreen';
 import VerifyEmailScreen from '../screens/auth/VerifyEmailScreen';
 import GpaConverterScreen from '../screens/profile/GpaConverterScreen';
 import UpgradeScreen from '../screens/profile/UpgradeScreen';
+import ScholarshipListScreen from '../screens/home/ScholarshipListScreen';
 import ApplicationServiceScreen from '../screens/appservice/ApplicationServiceScreen';
 import ApplicationServiceFormScreen from '../screens/appservice/ApplicationServiceFormScreen';
 import ScholarshipInfoScreen from '../screens/scholarship/ScholarshipInfoScreen';
@@ -74,6 +75,7 @@ export function RootNavigator() {
       <Stack.Screen name="Eligibility" component={EligibilityScreen} options={{ headerShown: true, title: 'AI Advisor' }} />
       <Stack.Screen name="ApplicationService" component={ApplicationServiceScreen} options={{ headerShown: true, title: 'Application service' }} />
       <Stack.Screen name="ApplicationServiceForm" component={ApplicationServiceFormScreen} options={{ headerShown: true, title: 'Your details', gestureEnabled: false }} />
+      <Stack.Screen name="ScholarshipList" component={ScholarshipListScreen} options={{ headerShown: true, title: 'Scholarships' }} />
       <Stack.Screen name="Admin" component={AdminScreen} />
       <Stack.Screen name="AppSettings" component={AppSettingsScreen} />
       <Stack.Screen name="ScholarshipForm" component={ScholarshipFormScreen} />

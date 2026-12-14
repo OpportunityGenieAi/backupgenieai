@@ -11,6 +11,7 @@ import { useTracker } from '../../context/TrackerContext';
 import { ScholarshipCard } from '../../components/ScholarshipCard';
 import { AdBanner } from '../../components/AdBanner';
 import { NativeAdCard } from '../../components/NativeAdCard';
+import HomeSections from '../../components/HomeSections';
 
 const REGIONS = ['All', 'UK', 'USA', 'Europe', 'Africa', 'Asia', 'Other'];
 
@@ -48,6 +49,8 @@ export default function HomeScreen() {
   }, [scholarships.query, scholarships.region]);
 
   const firstName = user?.name ? user.name.split(' ')[0] : '';
+  // Typing in the search box or picking a region shows the plain results list; otherwise the new sections.
+  const searching = scholarships.query.trim().length > 0 || (scholarships.region || 'All') !== 'All';
 
   // Quick-return header: it slides away when you scroll down the list and comes straight back
   // with one small scroll up, from anywhere in the list.
@@ -85,7 +88,7 @@ export default function HomeScreen() {
         onScroll={onScroll}
         scrollEventThrottle={16}
         keyboardShouldPersistTaps="handled"
-        data={scholarships.items}
+        data={searching ? scholarships.items : []}
         keyExtractor={(item) => item.id}
         ListHeaderComponent={
           <View>
@@ -101,15 +104,18 @@ export default function HomeScreen() {
               </Pressable>
             )}
 
-            <View style={styles.sectionRow}>
-              <Text style={styles.sectionTitle}>Latest Scholarships</Text>
-              <View style={styles.countPill}>
-                <Text style={styles.countText}>{scholarships.items.length}</Text>
+            {searching && (
+              <View style={styles.sectionRow}>
+                <Text style={styles.sectionTitle}>Results</Text>
+                <View style={styles.countPill}>
+                  <Text style={styles.countText}>{scholarships.items.length}</Text>
+                </View>
               </View>
-            </View>
+            )}
 
-            {scholarships.loading && <ActivityIndicator style={{ marginVertical: 20 }} color={colors.blue} />}
+            {searching && scholarships.loading && <ActivityIndicator style={{ marginVertical: 20 }} color={colors.blue} />}
             </View>
+            {!searching ? <HomeSections /> : null}
           </View>
         }
         renderItem={({ item, index }) => (
@@ -127,10 +133,10 @@ export default function HomeScreen() {
             {index % NATIVE_EVERY === 1 ? <NativeAdCard /> : null}
           </View>
         )}
-        ListEmptyComponent={!scholarships.loading ? (
+        ListEmptyComponent={searching && !scholarships.loading ? (
           <Text style={[styles.empty, styles.pad]}>No scholarships match those filters yet.</Text>
         ) : null}
-        ListFooterComponent={scholarships.items.length > 0 ? <View style={styles.pad}><AdBanner offsetMs={60000} /></View> : null}
+        ListFooterComponent={searching && scholarships.items.length > 0 ? <View style={styles.pad}><AdBanner offsetMs={60000} /></View> : null}
       />
 
       {/* Always-visible banner at the bottom of the screen, just above the tab bar. Takes no space until an ad loads. */}
